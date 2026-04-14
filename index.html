@@ -176,10 +176,6 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
   ttq.load('D792CVJC77U58B5BBG50');
   ttq.page();
-
-  // ★ ページ表示時にコンバージョン発火（友だち追加した人だけがここに来る）
-  ttq.track('Contact');
-  ttq.track('ClickButton');
 }(window, document, 'ttq');
 </script>
 
@@ -211,6 +207,19 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
   <footer>&copy; 2026 All Rights Reserved.</footer>
 </div>
+
+<!-- ★ ページ読み込み完了後にピクセル発火 -->
+
+<script>
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    if (typeof ttq !== 'undefined') {
+      ttq.track('Contact');
+      ttq.track('ClickButton');
+    }
+  }, 1000);
+});
+</script>
 
 </body>
 </html>
